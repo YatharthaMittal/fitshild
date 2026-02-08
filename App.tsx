@@ -1157,7 +1157,7 @@ function ViewPersonalisation({ user, onUpdate, onBack, showSkip, restaurantInfo 
                 }}
               />
               <WheelPicker
-                key={`year-${dobYear}`}
+                key="dob-year-picker"
                 className="flex-[1.5]"
                 options={years}
                 value={dobYear}
@@ -1198,8 +1198,8 @@ function ViewPersonalisation({ user, onUpdate, onBack, showSkip, restaurantInfo 
               {(!profile.height || profile.height.includes("'")) ? (
                 // Feet/Inches mode (default)
                 <div className="flex-1 flex space-x-4">
-                  <WheelPicker key={`feet-${hFeet}`} className="flex-1" options={feetArr} value={hFeet} infinite suffix="'" onChange={(v) => { setIsManualHeight(true); setProfile({ ...profile, height: `${v}' ${hInches}"` }); }} />
-                  <WheelPicker key={`inches-${hInches}`} className="flex-1" options={inchesArr} value={hInches} infinite suffix='"' onChange={(v) => { setIsManualHeight(true); setProfile({ ...profile, height: `${hFeet}' ${v}"` }); }} />
+                  <WheelPicker key="height-feet-picker" className="flex-1" options={feetArr} value={hFeet} infinite suffix="'" onChange={(v) => { setIsManualHeight(true); setProfile({ ...profile, height: `${v}' ${hInches}"` }); }} />
+                  <WheelPicker key="height-inches-picker" className="flex-1" options={inchesArr} value={hInches} infinite suffix='"' onChange={(v) => { setIsManualHeight(true); setProfile({ ...profile, height: `${hFeet}' ${v}"` }); }} />
                 </div>
               ) : (
                 // Cm mode
@@ -1256,7 +1256,7 @@ function ViewPersonalisation({ user, onUpdate, onBack, showSkip, restaurantInfo 
           <div className="bg-[#232429] animate-slide-up" onClick={e => e.stopPropagation()} style={{ borderTopLeftRadius: '24px', borderTopRightRadius: '24px' }}>
             <div className="flex justify-end p-6 pb-0"><button onClick={() => setActivePicker(null)} className="text-[#8FFC86] text-[#8FFC86] font-medium text-[14px] underline">Done</button></div>
             <div className="flex p-10 h-[300px] items-center">
-              <WheelPicker key={`weight-${wVal}-${wUnit}`} className="flex-1" options={weightRange} value={wVal} infinite onChange={(v) => { setIsManualWeight(true); setProfile({ ...profile, weight: `${v} ${wUnit}` }); }} />
+              <WheelPicker key={`weight-picker-${wUnit}`} className="flex-1" options={weightRange} value={wVal} infinite onChange={(v) => { setIsManualWeight(true); setProfile({ ...profile, weight: `${v} ${wUnit}` }); }} />
               <div className="flex flex-col justify-center text-zinc-500 font-black space-y-10 pl-8 text-right">
                 <span
                   className={`text-xl transition-all cursor-pointer ${wUnit.toLowerCase() === 'lbs' ? 'text-white' : 'opacity-30'}`}
@@ -3345,8 +3345,14 @@ function ViewCategoryList({ selectedCategory, onSelect, onClose, categories = CA
 
   // Compute categories from meal_category
   const displayCategories = useMemo(() => {
-    // Extract unique meal_category values
-    const allCats = menuItems.flatMap((i: any) => {
+    // 1. Start with the special/primary categories from props
+    // This ensures 'All', 'For You', 'High Protein', etc. are always present
+    const baseCategories = categories.filter(c =>
+      ['All', 'For You', 'High Protein', 'Low Kcal', 'Gluten Free'].includes(c)
+    );
+
+    // 2. Extract unique meal_category values from items
+    const allMealCats = menuItems.flatMap((i: any) => {
       const cat = i.meal_category;
       if (Array.isArray(cat)) return cat;
       if (typeof cat === 'string') return [cat];
@@ -3354,10 +3360,22 @@ function ViewCategoryList({ selectedCategory, onSelect, onClose, categories = CA
     });
 
     // Normalize (trim) and deduplicate
-    const uniqueMealCats = Array.from(new Set(allCats.filter(Boolean).map((c: string) => c.trim()))).sort();
+    const uniqueMealCats = Array.from(new Set(allMealCats.filter(Boolean).map((c: string) => c.trim())));
 
-    return ['All', ...uniqueMealCats];
-  }, [menuItems]);
+    // 3. Combine base categories with dynamic meal categories, avoiding duplicates
+    const combined = [...baseCategories];
+    uniqueMealCats.forEach(cat => {
+      if (!combined.includes(cat)) {
+        combined.push(cat);
+      }
+    });
+
+    // Ensure 'All' is at the top if it exists
+    const final = combined.filter(c => c !== 'All');
+    if (combined.includes('All')) final.unshift('All');
+
+    return final;
+  }, [menuItems, categories]);
 
   return (
     <div
@@ -4420,6 +4438,9 @@ export default function App() {
           setSelectedCategory(selectedCategory);
         } else if (fetchedCategories.includes('For You')) {
           setSelectedCategory('For You');
+        } else if (fetchedCategories.includes('High Protein')) {
+          // User requirement: default to High Protein if For You is not present/selected
+          setSelectedCategory('High Protein');
         } else {
           setSelectedCategory('All');
         }
