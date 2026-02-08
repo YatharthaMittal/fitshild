@@ -1735,7 +1735,7 @@ function ViewMenu(props: any) {
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#222328] h-[46px] pl-11 pr-11 outline-none text-sm font-medium transition-all text-white placeholder-zinc-600"
+                className="w-full bg-[#222328] h-[46px] pl-11 pr-11 outline-none text-[16px] font-medium transition-all text-white placeholder-zinc-600"
                 style={{ borderRadius: '12px' }}
                 placeholder="Search..."
               />
