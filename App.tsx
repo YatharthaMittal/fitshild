@@ -5280,16 +5280,9 @@ export default function App() {
               // Set the phone number in user state immediately after verification
               setUser(prev => ({ ...prev, phoneOrEmail: phoneToUse }));
 
-              // Always refresh user data after identity verification to ensure we have latest status
-              const alreadyPersonalized = await refreshNutritionGoals(uid, true, phoneToUse);
-
-              if (alreadyPersonalized) {
-                setIsPersonalized(true);
-                // CRITICAL: Refresh the menu with is_personalized=true to get Match tags and categories
-                await refreshAppData(false, 'For You');
-                return true;
-              }
-              return false;
+              // Always refresh user data (and goals) after identity verification to ensure we have latest status
+              // returns true if user is already personalized
+              return await refreshNutritionGoals(uid, true, phoneToUse);
             }}
             onVerify={async (isUserAlreadyPersonalized) => {
               if (loginOrigin === 'ORDER_SUMMARY' && activeCartId) {
@@ -5383,7 +5376,7 @@ export default function App() {
                 // User clicked "Tap Here" and wants personalization
                 if (isUserAlreadyPersonalized) {
                   // Ensure menu is fully refreshed with personalization before showing Welcome Back
-                  await refreshAppData();
+                  await refreshAppData(false, 'For You');
                   setAppView(AppView.MENU);
                   setCurrentStage('WELCOME_BACK');
                 } else {
@@ -5392,7 +5385,7 @@ export default function App() {
               } else {
                 // Default login flow
                 if (isUserAlreadyPersonalized) {
-                  await refreshAppData();
+                  await refreshAppData(false, 'For You');
                   setCurrentStage('WELCOME_BACK');
                 }
                 setAppView(AppView.MENU);
