@@ -1,0 +1,7 @@
+{
+  "name": "FitShield - Smart Health Dining",
+  "description": "A health-conscious dining application that tracks nutrition, provides smart recommendations, and offers functional benefits for your meals.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

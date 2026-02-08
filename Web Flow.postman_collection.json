@@ -1,0 +1,604 @@
+{
+	"info": {
+		"_postman_id": "b57240c6-2da9-4dc5-9d83-cbb30d96e754",
+		"name": "Web Flow",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "51068435",
+		"_collection_link": "https://fitshield-team.postman.co/workspace/242baf53-9b4b-4f5d-80a5-31b4f4fe58d5/collection/39876130-b57240c6-2da9-4dc5-9d83-cbb30d96e754?action=share&source=collection_link&creator=51068435"
+	},
+	"item": [
+		{
+			"name": "add-web-user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{sandbox}}add-web-user",
+					"host": [
+						"{{sandbox}}add-web-user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user-personalization",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"user_id\": \"fitshield_user_59ac059f9fd04368bdf2bdf994d954f9\",\r\n//   \"hunger_level\": \"High\"\r\n   \"gender\":\"Male\",\r\n   \"dob\":\"02-10-2003\",\r\n   \"goal\":\"Muscle Gain\",\r\n    \"height\": 180,\r\n    \"height_unit\": \"cm\",\r\n    \"weight\": 65.0,\r\n    \"weight_unit\": \"kg\",\r\n    \"life_routine\": \"Moderate\",\r\n    \"allergies\": [\"No Restrictions\"],\r\n  \"default_fields\": [\"dob\", \"height\", \"weight\", \"goal\",\"gender\"] // if user skip then share default data along with the default field list \r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/user-personalization",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"user-personalization"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-menu",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{sandbox}}get-menu?restro_id=restro_Stuffer_395002_50164a1e-f7cc-48c8-8641-8a9f0a363809&is_personalized=true&user_id=fitshield_user_a8cfcad03b494417bfe8cc9ef61268f9&qr_scan=true",
+					"host": [
+						"{{sandbox}}get-menu"
+					],
+					"query": [
+						{
+							"key": "restro_id",
+							"value": "restro_Stuffer_395002_50164a1e-f7cc-48c8-8641-8a9f0a363809"
+						},
+						{
+							"key": "is_personalized",
+							"value": "true"
+						},
+						{
+							"key": "user_id",
+							"value": "fitshield_user_a8cfcad03b494417bfe8cc9ef61268f9"
+						},
+						{
+							"key": "qr_scan",
+							"value": "true"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-recommended-dishes",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/get-recommended-dishes?restro_id=restro_Stuffer_395002_50164a1e-f7cc-48c8-8641-8a9f0a363809&user_id=fitshield_user_a8cfcad03b494417bfe8cc9ef61268f9&is_personalize=true&cart_id=user_cart_9570d2a9-fd4e-43de-826e-99a07b8bba3e",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"get-recommended-dishes"
+					],
+					"query": [
+						{
+							"key": "restro_id",
+							"value": "restro_Stuffer_395002_50164a1e-f7cc-48c8-8641-8a9f0a363809"
+						},
+						{
+							"key": "user_id",
+							"value": "fitshield_user_a8cfcad03b494417bfe8cc9ef61268f9"
+						},
+						{
+							"key": "is_personalize",
+							"value": "true"
+						},
+						{
+							"key": "cart_id",
+							"value": "user_cart_9570d2a9-fd4e-43de-826e-99a07b8bba3e"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/cart/add-cart",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "//Add normal dish to cart\r\n// {\r\n//   \"cart_id\": \"user_cart_66a6fcb2-d9e3-4a2c-820e-27bd4cada8ce\",\r\n//   \"user_id\": \"fitshield_user_2008393572f64d0fb526331c596dbf31\",\r\n//   \"restro_id\": \"restro_Stuffer_395002_50164a1e-f7cc-48c8-8641-8a9f0a363809\",\r\n//   \"dish_id\": \"dish_Stuffer_JiniRollDhosa_170985cc-aad9-4984-80c1-fa75bfaef0b0\",\r\n//   \"dish_type\": \"normal\",     \r\n//   \"dish_size\": \"full\",       \r\n//   \"quantity\": 2\r\n// }\r\n\r\n//Add dish with addons\r\n{\r\n  \"cart_id\": \"user_cart_66a6fcb2-d9e3-4a2c-820e-27bd4cada8ce\",\r\n  \"restro_id\": \"restro_Stuffer_395002_50164a1e-f7cc-48c8-8641-8a9f0a363809\",\r\n  \"dish_id\": \"dish_Stuffer_StufferSpecialCholeKulche_a6eb4d8c-afa1-424d-9436-2cb2aa4da354\",\r\n  \"dish_type\": \"normal\",\r\n  \"dish_size\": \"full\",\r\n  \"quantity\": 2,\r\n  \"addons\": [\r\n    {\r\n      \"addon_id\": \"dish_Stuffer_TomatoCatchup_98d558cc-cdfe-48a0-8935-a3ea619fe7e3\",\r\n      \"quantity\": 2\r\n    },\r\n    {\r\n      \"addon_id\": \"dish_Stuffer_Cheese_02853ca5-294b-4836-828a-68596474ad0e\",\r\n      \"quantity\": 4\r\n    }\r\n\r\n  ],\r\n  \"selected_options\": \"Thin Crusts\"\r\n}\r\n\r\n// Add dish with selected option\r\n// {\r\n//   \"cart_id\": \"CART123\",\r\n//   \"restro_id\": \"RESTRO001\",\r\n//   \"dish_id\": \"DISH456\",\r\n//   \"dish_type\": \"normal\",\r\n//   \"dish_size\": \"full\",\r\n//   \"quantity\": 1,\r\n//   \"selected_options\": \"Extra Cheese\"\r\n// }\r\n\r\n\r\n// Add combo dish\r\n// {\r\n//   \"cart_id\": \"CART123\",\r\n//   \"restro_id\": \"RESTRO001\",\r\n//   \"dish_id\": \"COMBO789\",\r\n//   \"quantity\": 1,\r\n//   \"is_combo\": true\r\n// }\r\n\r\n\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/cart/add-cart",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"cart",
+						"add-cart"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "cart/update-quantity",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"cart_id\": \"user_cart_cf8958be-eae1-468e-9db7-0f943a944f26\",\r\n  \"dishes\": [\r\n    {\r\n      \"dish_id\": \"dish_Stuffer_JiniRollDhosa_170985cc-aad9-4984-80c1-fa75bfaef0b0\",\r\n      \"quantity\": 2,\r\n      \"dish_size\": \"full\",\r\n      \"dish_type\": \"normal\"\r\n    }\r\n  ]\r\n}"
+				},
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/cart/update-quantity",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"cart",
+						"update-quantity"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update-user-goal",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"user_id\": \"fitshield_user_59ac059f9fd04368bdf2bdf994d954f9\",\r\n  \"kcal\": 2200.89,\r\n  \"protein\": 130.00,\r\n  \"carbs\": 250.00,\r\n  \"fats\": 70.00,\r\n  \"fiber\": 30.00\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/update-user-goal",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"update-user-goal"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user-data",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/get-user-data?user_id=fitshield_user_a8cfcad03b494417bfe8cc9ef61268f9",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"get-user-data"
+					],
+					"query": [
+						{
+							"key": "user_id",
+							"value": "fitshield_user_a8cfcad03b494417bfe8cc9ef61268f9"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create cart",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"user_id\": \"fitshield_user_a8cfcad03b494417bfe8cc9ef61268f9\",\r\n  \"restro_id\": \"restro_Stuffer_395002_50164a1e-f7cc-48c8-8641-8a9f0a363809\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/create-cart",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"create-cart"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Search Allergy",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/search-allergy?keyword=Molluscs",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"search-allergy"
+					],
+					"query": [
+						{
+							"key": "keyword",
+							"value": "Molluscs"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "generate-pdf",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"restaurant_id\": \"restro_Stuffer_395002_50164a1e-f7cc-48c8-8641-8a9f0a363809\",\r\n    \"dish_id\": \"dish_Stuffer_TandooriChicken_12c405a4-8e70-4fcb-8c84-5d7777fba373\",\r\n    \"is_restaurant\":false  }\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/generate-pdf",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"generate-pdf"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user-send-otp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"country_code\":\"+91\",\r\n    \"phone_number\":\"9714007824\"\r\n\r\n    //\"email\": \"sirvipooja90@gmail.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{sandbox}}user-send-otp",
+					"host": [
+						"{{sandbox}}user-send-otp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "confirm-order",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"restro_id\":\"restro_Stuffer_395002_50164a1e-f7cc-48c8-8641-8a9f0a363809\",\r\n    \"user_id\":\"fitshield_user_2008393572f64d0fb526331c596dbf31\",\r\n    \"cart_id\":\"user_cart_66a6fcb2-d9e3-4a2c-820e-27bd4cada8ce\",\r\n     \"table_number\":\"FF-1\",\r\n     \"floor_name\":\"First floor\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{sandbox}}order",
+					"host": [
+						"{{sandbox}}order"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "cart-nutrition-update",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"user_id\":\"USR-V7-IN-12-25-4A3A5\",\r\n    \"cart_id\":\"user_cart_913ddd85-2665-4f3c-ac80-2814d91be697\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{sandbox}}cart-nutrition-update",
+					"host": [
+						"{{sandbox}}cart-nutrition-update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-allergy",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://sandbox.fitshield.in/api/get-allergies",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"fitshield",
+						"in"
+					],
+					"path": [
+						"api",
+						"get-allergies"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "verify-web-user-identity",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "// {\r\n//   \"user_id\": \"fitshield_user_856355ddb51d4db3a3b0e684d8dcb985\",\r\n//   \"phone_number\": \"9898589375\",\r\n//   \"country_code\": \"+91\",\r\n//   \"is_register\":true,// if user click on register user then pass true otherwise false \r\n//   \"otp\":\"3902\"\r\n// }\r\n\r\n{\r\n  \"user_id\": \"fitshield_user_856355ddb51d4db3a3b0e684d8dcb985\",\r\n  \"email\": \"dhruvib.fitshield@gmail.com\",\r\n  \"is_register\":false,// if user click on register user then pass true otherwise false \r\n  \"otp\":\"3902\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{sandbox}}verify-web-user-identity",
+					"host": [
+						"{{sandbox}}verify-web-user-identity"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "sandbox",
+			"value": ""
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
