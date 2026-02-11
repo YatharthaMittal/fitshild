@@ -3673,8 +3673,24 @@ export default function App() {
   // Handle URL Query Parameters
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    // Support both standard query params (?restro_id=...) and hash-based routes (#/splash?restro_id=...)
+    let queryString = window.location.search;
 
-    const params = new URLSearchParams(window.location.search);
+    // If we have standard query params but no hash, automatically convert to splash format
+    if (queryString && !window.location.hash) {
+      const newUrl = `${window.location.origin}${window.location.pathname}#/splash${queryString}`;
+      window.history.replaceState(null, '', newUrl);
+    }
+
+    // If no standard query params, check for hash-based query params
+    if (!queryString && window.location.hash) {
+      const hashParts = window.location.hash.split('?');
+      if (hashParts.length > 1) {
+        queryString = '?' + hashParts[1];
+      }
+    }
+
+    const params = new URLSearchParams(queryString);
     const restroParam = params.get('restro_id') || params.get('resto_id');
     const tableParam = params.get('table_number');
     const floorParam = params.get('floor_name');
